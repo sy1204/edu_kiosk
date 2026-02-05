@@ -1,0 +1,82 @@
+<div class="h-screen flex flex-col items-center justify-center p-6 bg-beige animate-fade-in relative overflow-hidden">
+    <!-- 배경 효과 -->
+    <div class="absolute inset-0 z-0">
+        <div
+            class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-orange-200 rounded-full blur-3xl opacity-30 animate-pulse">
+        </div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-sm">
+        <!-- 주문 성공 아이콘 -->
+        <div class="flex justify-center mb-8">
+            <div
+                class="w-28 h-28 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-orange-300 animate-bounce">
+                <span class="material-symbols-outlined text-7xl text-white">check_circle</span>
+            </div>
+        </div>
+
+        <!-- 주문 메시지 -->
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-black text-slate-800 mb-2">주문이 완료되었습니다!</h2>
+            <p class="text-lg text-slate-500 font-bold">맛있게 만들어 드릴게요</p>
+        </div>
+
+        <!-- 영수증 카드 -->
+        <div
+            class="bg-white p-8 rounded-[2rem] shadow-xl border-t-8 border-primary relative overflow-hidden transform transition-all hover:scale-105 duration-300">
+            <!-- 영수증 상단 톱니 모양 -->
+            <div class="absolute top-0 left-0 w-full h-4 bg-dots"></div>
+
+            <div class="text-center border-b-2 border-dashed border-slate-200 pb-6 mb-6">
+                <span class="block text-sm font-bold text-slate-400 mb-1">나의 주문 번호</span>
+                <span class="block text-6xl font-black text-primary" id="order-number">---</span>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <div class="flex justify-between text-lg text-slate-600">
+                    <span>주문 시간</span>
+                    <span class="font-bold date-now">00:00</span>
+                </div>
+                <div class="flex justify-between text-lg text-slate-600">
+                    <span>결제 금액</span>
+                    <span class="font-bold text-slate-800" id="payment-amount">0원</span>
+                </div>
+            </div>
+
+            <div class="bg-orange-50 p-4 rounded-xl text-center">
+                <span class="text-orange-700 font-bold text-sm">영수증이 출력되었습니다</span>
+            </div>
+        </div>
+
+        <!-- 홈으로 버튼 -->
+        <button onclick="window.location.hash='main'"
+            class="w-full mt-10 bg-slate-800 text-white py-5 rounded-2xl text-xl font-black shadow-lg shadow-slate-300 active:scale-[0.97] flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">home</span>
+            처음으로 돌아가기
+        </button>
+    </div>
+</div>
+
+<script>
+    // URL에서 주문 번호 파싱
+    const params = new URLSearchParams(window.location.hash.split('?')[1]);
+    const orderId = params.get('orderId');
+
+    // 주문 번호 표시
+    if (orderId) {
+        document.getElementById('order-number').innerText = orderId;
+    }
+
+    // 금액 표시 (실제로는 주문 정보를 조회해야 하지만, 데모라 sessionStorage 등을 쓰거나 생략)
+    // 여기선 예시로 텍스트만 유지
+
+    // 현재 시간 표시
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    document.querySelector('.date-now').innerText = timeString;
+
+    // 5초 후 자동으로 메인으로 이동
+    const timer = setTimeout(() => {
+        window.location.hash = 'main';
+    }, 5000);
+</script>

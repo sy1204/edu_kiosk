@@ -1,0 +1,96 @@
+<div class="h-screen flex flex-col bg-beige animate-fade-in relative">
+    <div id="process-content" class="h-full flex flex-col items-center justify-center p-8 text-center">
+        <!-- JS 렌더링 -->
+    </div>
+</div>
+
+<script>
+    window.initPaymentProcess = function () {
+        const params = new URLSearchParams(window.location.hash.split('?')[1]);
+        const method = params.get('method');
+        const container = document.getElementById('process-content');
+
+        const totalAmount = window.cart.getTotalPrice();
+
+        // 결제 시나리오
+        const scenarios = {
+            card: {
+                icon: 'credit_card',
+                title: '카드를 끝까지 넣어주세요',
+                desc: '삼성페이는 리더기에 대주세요',
+                action: '카드 투입/태그'
+            },
+            cash: {
+                icon: 'payments',
+                title: '현금을 투입구에 넣어주세요',
+                desc: '지폐와 동전을 천천히 넣어주세요',
+                action: '현금 투입 완료'
+            },
+            coupon: {
+                icon: 'qr_code_scanner',
+                title: '바코드를 스캔해주세요',
+                desc: '또는 쿠폰 번호를 입력해주세요',
+                action: '스캔 완료'
+            }
+        };
+
+        const current = scenarios[method] || scenarios.card;
+
+        container.innerHTML = `
+            <div class="mb-12 relative">
+                <div class="absolute inset-0 bg-blue-100 rounded-full blur-2xl opacity-50 animate-pulse"></div>
+                <span class="material-symbols-outlined text-9xl text-primary relative z-10 animate-bounce">${current.icon}</span>
+            </div>
+            
+            <h2 class="text-4xl font-black text-slate-800 mb-6 leading-tight">${current.title}</h2>
+            <p class="text-2xl text-slate-500 font-bold mb-12">${current.desc}</p>
+            
+            <div class="bg-white px-8 py-4 rounded-2xl shadow-sm mb-12 border border-orange-100">
+                <span class="text-slate-500 font-bold mr-4">결제할 금액</span>
+                <span class="text-3xl font-black text-slate-800">${totalAmount.toLocaleString()}원</span>
+            </div>
+
+            <!-- 시뮬레이션용 진행 바 -->
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden mb-8 max-w-xs">
+                <div id="progress-bar" class="h-full bg-primary w-0 transition-all duration-[3000ms] ease-out"></div>
+            </div>
+
+            <p class="text-lg text-primary font-bold animate-pulse">결제 진행 중입니다...</p>
+        `;
+
+        // 결제 시뮬레이션
+        setTimeout(() => {
+            document.getElementById('progress-bar').style.width = '100%';
+        }, 100);
+
+        setTimeout(() => {
+            // 결제 완료 처리
+            completeOrder(method);
+        }, 3500);
+    };
+
+    function completeOrder(method) {
+        // 주문 생성
+        const dineOption = 'dineIn'; // 임시: 어디선가 저장된 값을 가져와야 함. 세션 스토리지 등 사용 권장.
+        // 이 예제에선 전역변수나 스토리지에서 가져왔다고 가정하거나, 
+        // mainjs에서 dineOption을 저장하도록 수정 필요. 
+        // 여기선 편의상 '매장'으로 고정하거나 앞단에서 전달받아야함.
+
+        // 간단히 로컬스토리지에서 가져오기
+        const savedDineOption = localStorage.getItem('kiosk_dine_option') || 'dineIn';
+
+        const order = window.orderManager.create(
+            window.cart.items,
+            savedDineOption,
+            method
+        );
+
+        window.cart.clear();
+
+        // 완료 페이지로 이동
+        window.location.hash = `complete?orderId=${order.number}`;
+    }
+
+    // 초기화 호출
+    window.initPaymentProcess();
+</script>

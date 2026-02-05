@@ -1,0 +1,170 @@
+<div class="h-screen flex flex-col bg-beige animate-fade-in relative z-50">
+    <div id="detail-content" class="h-full flex flex-col">
+        <!-- JS로 내용 채움 -->
+    </div>
+</div>
+
+<script>
+    window.initMenuDetail = function () {
+        // URL에서 파라미터 파싱
+        const hash = window.location.hash;
+        const query = hash.split('?')[1];
+        const params = new URLSearchParams(query);
+        const itemId = parseInt(params.get('id'));
+        const catId = params.get('cat');
+
+        // 데이터 찾기
+        const item = window.menuData.items[catId]?.find(i => i.id === itemId);
+
+        if (!item) {
+            alert('메뉴를 찾을 수 없습니다.');
+            history.back();
+            return;
+        }
+
+        // 상태 관리
+        let state = {
+            quantity: 1,
+            options: {
+                temp: 'hot', // 기본값
+                size: 'regular',
+                cup: 'store',
+                sugar: '50',
+                milk: 'regular'
+            }
+        };
+
+        const container = document.getElementById('detail-content');
+
+        function render() {
+            // 옵션별 가격 계산
+            let optionPrice = 0;
+            if (state.options.size === 'large') optionPrice += 500;
+            if (state.options.cup === 'tumbler') optionPrice -= 300;
+            if (state.options.milk === 'soy') optionPrice += 500;
+
+            const unitPrice = item.price + optionPrice;
+            const totalPrice = unitPrice * state.quantity;
+
+            container.innerHTML = `
+                <header class="flex-none px-6 py-4 bg-white/90 backdrop-blur-md border-b border-orange-100 flex items-center justify-between sticky top-0 z-20">
+                    <button onclick="history.back()" class="w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm active:bg-orange-50">
+                        <span class="material-symbols-outlined text-slate-800">close</span>
+                    </button>
+                    <h1 class="text-xl font-bold text-slate-800">메뉴 상세 설정</h1>
+                    <div class="w-12"></div>
+                </header>
+
+                <main class="flex-1 overflow-y-auto pb-40">
+                    <div class="p-6 text-center bg-white mb-4 shadow-sm rounded-b-[2rem]">
+                        <div class="w-48 h-48 mx-auto mb-6 rounded-[2rem] overflow-hidden shadow-lg bg-orange-50">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="text-3xl font-black mb-1 text-slate-800">${item.name}</h2>
+                        <p class="text-md text-slate-500 font-medium mb-2">${item.desc}</p>
+                        <p class="text-3xl font-black text-primary">${item.price.toLocaleString()}원</p>
+                    </div>
+
+                    <div class="px-6 space-y-8 pb-12">
+                        <!-- 1. 온도 (음료인 경우만) -->
+                        ${['coffee', 'beverage'].includes(catId) ? `
+                        <section>
+                            <h3 class="text-lg font-bold mb-3 flex items-center gap-2 text-slate-700">
+                                <span class="material-symbols-outlined text-primary">thermostat</span> 온도 선택
+                            </h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                ${window.menuData.options.temperature.map(opt => `
+                                    <button onclick="window.updateOption('temp', '${opt.id}')" 
+                                            class="option-btn flex flex-col items-center justify-center py-6 gap-2 ${state.options.temp === opt.id ? 'selected' : ''}">
+                                        <span class="material-symbols-outlined text-3xl ${opt.id === 'hot' ? 'text-red-500' : 'text-blue-500'}">${opt.icon}</span>
+                                        <span>${opt.name}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </section>
+                        
+                        <!-- 2. 사이즈 -->
+                        <section>
+                            <h3 class="text-lg font-bold mb-3 flex items-center gap-2 text-slate-700">
+                                <span class="material-symbols-outlined text-primary">coffee</span> 사이즈
+                            </h3>
+                            <div class="flex gap-3">
+                                ${window.menuData.options.size.map(opt => `
+                                    <button onclick="window.updateOption('size', '${opt.id}')" 
+                                            class="option-btn flex-1 ${state.options.size === opt.id ? 'selected' : ''}">
+                                        ${opt.name} <br>
+                                        <span class="text-sm opacity-70">${opt.price > 0 ? '+' + opt.price + '원' : '추가금 없음'}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- 당도 등 기타 옵션은 생략하거나 추가 가능 -->
+                        ` : ''}
+
+                        <!-- 3. 수량 -->
+                        <section>
+                            <h3 class="text-lg font-bold mb-3 flex items-center gap-2 text-slate-700">
+                                <span class="material-symbols-outlined text-primary">add_box</span> 수량 선택
+                            </h3>
+                            <div class="bg-white p-4 rounded-3xl border border-orange-100 flex items-center justify-between shadow-sm">
+                                <button onclick="window.updateHeader(-1)" class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center active:bg-slate-200">
+                                    <span class="material-symbols-outlined text-3xl">remove</span>
+                                </button>
+                                <span class="text-4xl font-black text-slate-800">${state.quantity}</span>
+                                <button onclick="window.updateHeader(1)" class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center active:bg-orange-600 shadow-lg shadow-orange-200">
+                                    <span class="material-symbols-outlined text-3xl">add</span>
+                                </button>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+
+                <!-- 하단 액션바 -->
+                <div class="fixed bottom-0 left-0 right-0 p-6 bg-white border-t border-orange-100 rounded-t-[2.5rem] shadow-[0_-10px_30px_rgba(0,0,0,0.05)] z-30 max-w-md mx-auto">
+                    <button onclick="window.addToCart()" class="w-full bg-primary text-white py-5 rounded-[2rem] flex items-center justify-center gap-3 shadow-xl active:scale-[0.98] transition-transform">
+                        <span class="text-2xl font-black">${totalPrice.toLocaleString()}원 담기</span>
+                        <span class="material-symbols-outlined text-3xl font-bold">shopping_cart</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        window.updateOption = function (key, value) {
+            state.options[key] = value;
+            render();
+        };
+
+        window.updateHeader = function (delta) {
+            const newQty = state.quantity + delta;
+            if (newQty < 1) return;
+            state.quantity = newQty;
+            render();
+        };
+
+        window.addToCart = function () {
+            // 장바구니 추가 로직
+            const cartItem = {
+                menuId: item.id,
+                name: item.name,
+                basePrice: item.price,
+                // 계산된 단가 (옵션 포함)
+                price: (item.price +
+                    (state.options.size === 'large' ? 500 : 0) +
+                    (state.options.cup === 'tumbler' ? -300 : 0) +
+                    (state.options.milk === 'soy' ? 500 : 0)),
+                quantity: state.quantity,
+                options: state.options,
+                image: item.image
+            };
+
+            window.cart.add(cartItem);
+
+            // 뒤로가기 대신 메뉴판으로 이동 (히스토리 고려)
+            // alert('장바구니에 담았습니다.');
+            history.back();
+        }
+
+        render();
+    };
+</script>

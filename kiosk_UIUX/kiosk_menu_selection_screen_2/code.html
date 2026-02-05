@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>키오스크 연습 - 메뉴 둘러보기</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EA580C",
+                        "warm-beige": "#FDF8F3",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                    },
+                    fontFamily: {
+                        display: ["Noto Sans KR", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .menu-item-active {
+            border-bottom: 5px solid #EA580C;
+            color: #EA580C;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-warm-beige dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto min-h-screen bg-white dark:bg-slate-900 shadow-2xl flex flex-col relative overflow-hidden">
+<div class="h-10 flex justify-between items-center px-6 pt-2">
+<span class="text-xs font-bold">9:41</span>
+<div class="flex gap-1 items-center">
+<span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-sm">wifi</span>
+<span class="material-symbols-outlined text-sm">battery_full</span>
+</div>
+</div>
+<header class="px-4 py-3 flex items-center justify-between border-b dark:border-slate-800 bg-white dark:bg-slate-900">
+<button class="w-10 h-10 bg-orange-50 dark:bg-orange-950/30 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary font-bold">arrow_back</span>
+</button>
+<h1 class="text-xl font-black text-slate-800 dark:text-white">메뉴 골라보기</h1>
+<button class="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">home</span>
+</button>
+</header>
+<nav class="flex overflow-x-auto no-scrollbar border-b dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 z-10">
+<button class="flex-none px-6 py-5 text-xl font-black menu-item-active">추천메뉴</button>
+<button class="flex-none px-6 py-5 text-xl font-bold text-slate-400 dark:text-slate-500">커피</button>
+<button class="flex-none px-6 py-5 text-xl font-bold text-slate-400 dark:text-slate-500">음료</button>
+<button class="flex-none px-6 py-5 text-xl font-bold text-slate-400 dark:text-slate-500">푸드</button>
+<button class="flex-none px-6 py-5 text-xl font-bold text-slate-400 dark:text-slate-500">MD상품</button>
+</nav>
+<div class="px-4 py-5 bg-warm-beige dark:bg-slate-900">
+<div class="bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-200 dark:border-orange-900/30 p-5 rounded-3xl flex items-center gap-4 shadow-sm">
+<div class="bg-white dark:bg-slate-800 p-2 rounded-2xl shadow-inner">
+<span class="material-symbols-outlined text-orange-500 text-4xl">touch_app</span>
+</div>
+<p class="text-orange-900 dark:text-orange-200 font-bold text-lg leading-snug">
+                맛있어 보이는 <span class="text-primary underline underline-offset-4 decoration-2">사진</span>을<br/>가볍게 눌러보세요!
+            </p>
+</div>
+</div>
+<main class="flex-1 px-4 pb-12 overflow-y-auto no-scrollbar bg-warm-beige dark:bg-slate-900">
+<div class="grid grid-cols-2 gap-4 pb-10">
+<div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-md border-2 border-transparent hover:border-primary transition-all active:scale-95">
+<img alt="아메리카노" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYrO0losWsaNJypp9x_KccvWUsMzMhTe8qoBmsK5vo-5zifg-XDw53LH_ZUPApr9IFh9sBUEU7DwCj2RiVBKbDiP-Qsi8dhBjqXtuQtK3ZqWwcIxP2Mch8sICkJSrwOT_ctKQ3cl2s6u4pR3ZNVWNi-eo2vmeZkcHN_uF9_GIUFTRdSIUhWqwxVRKOP6FbyLVQt-dz2mX6KJ7n-64AK3gFhBGvYclOqLgdvGdiEySAvwVmH4VzdRDNPvd4-MUessrDhRoW7a4c9-Z6"/>
+<div class="p-4">
+<span class="text-xs bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold uppercase">인기</span>
+<h3 class="text-xl font-black mt-1">아메리카노</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">고소하고 진한 맛</p>
+<p class="text-primary font-black text-2xl mt-2">3,500원</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-md border-2 border-transparent hover:border-primary transition-all active:scale-95">
+<img alt="카페라떼" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiJMnUCf2HSiHNAE5PYwim-3pzVatAvbKs7UMpZfgxy-mzokt6A44C0npEJgc0GHFG8K8y3RB5m7SNrv4NrkEptt2wVjwOA9KmLY5wLKwtUjEIcJr1UEQIRbJiwaYUnNSNU8_dbz1Huw21d3L_M4DdRPruigbqXYPMtuKcrGS9OgUD6AzMr_9RPu6BEtlLEuN10Pv54TZrEqeV-TGXSpPajKLdh_ncHd_T-o7V9b28iOoQ2z_h1XgLIZJAP6YjWtRjkHSni3yNWQSH"/>
+<div class="p-4">
+<span class="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full font-bold uppercase">부드러움</span>
+<h3 class="text-xl font-black mt-1">카페라떼</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">우유가 들어간 커피</p>
+<p class="text-primary font-black text-2xl mt-2">4,200원</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-md border-2 border-transparent hover:border-primary transition-all active:scale-95">
+<img alt="바닐라 라떼" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDveVb8WAJOwtauRJxxSb9UVesL7cLSbFIyr0GA-Dswxaapm8hIVsUxs7ke8xYaaSFYZYp6Z0OQB2j8TctXtSieaKk10zPf8HUDtSSpov9dnfLZPapUHaoSqz1Zwi0CYU1DOaNvm0SQpEZeTFJ8g8vg-_YFtaDkMKtmhYcnn8Y2n6u9MAZGK83SM4ILZ7uhJMbHwiXN__7dzBz9H3HLxQ5LjmbBFWoXtlaK9lN8j4VQHP7DY-jiRMS-zaQP4U0ulafXRE6cNqWMbWW7"/>
+<div class="p-4">
+<h3 class="text-xl font-black mt-1">바닐라 라떼</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">달콤한 바닐라 향</p>
+<p class="text-primary font-black text-2xl mt-2">4,800원</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-md border-2 border-transparent hover:border-primary transition-all active:scale-95">
+<img alt="카라멜 마끼아또" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU1Plgoz89tnUW9m0GElcsGC2_kKsFdg3M4Di3Ksyb9hyD4ibhLnDmapA0yXwPV4jaOq_Sczm9v7a-M05JSnrHCza7Jp7vxwDjVHQudHSXawjeyyofsyHIdAVn9flZAeSGVQ71oFET-ICYyCw2zr2Sxrt9OPhAN7lytDrSPsQI6Njeyuo-137uxqcsX_nN9J770PHTd7-aGc0PXdlUbqaJAw1yotlFlJN5TNLi4437bR9WnSTHpilWvNmpm1H_egTSfFVLCG7SkRIY"/>
+<div class="p-4">
+<h3 class="text-xl font-black mt-1">카라멜 마끼아또</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">달콤한 카라멜 시럽</p>
+<p class="text-primary font-black text-2xl mt-2">5,000원</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-md border-2 border-transparent hover:border-primary transition-all active:scale-95">
+<img alt="카페 모카" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzOgSDtQtJY_dJuQdciPDdwGU1dXyfDekd-nuyXcvkvnzNKVOIbzy-1_OZiMZ-lDMlDSZsKTRVqTDFoqExoj3Z4ffS6WLtou83Nhd5ztT-VkoAkkHxzNc9E7en0b_-dWBk66CetGsD--l6ZjrQLipDFbBY-GE34nm8KpnX7siLjFgVFgp5G4aWbfBNnCLyA3kM35KZQEOp8NND7bdCw5n74QnfC8h6oKDqjSXLoAY37tpTz-f_yUY8Nkw9lNPGUy2VxgncYgX9NCPY"/>
+<div class="p-4">
+<h3 class="text-xl font-black mt-1">카페 모카</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">초콜릿의 달콤함</p>
+<p class="text-primary font-black text-2xl mt-2">5,000원</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-md border-2 border-transparent opacity-60">
+<img alt="콜드브루" class="w-full h-40 object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp3Wu3Y7MuWdIZODTxZ7_J-fqg94QA3eV0T2YF5FYUgJg34kE7S5yShhSTpWXN7-KGAA6QpjwP2AGQX9qYuqbf-ApizKyuiVS9x3FFSCvxokX_VnjOHiW2EZYFTXR6TeTDrtawuMywO6xd6hzTGv-Ve7fRXJT7tnxm2uOT2TbZZFADaZ1WFDqf0cEpFM8rYOELzbjULWCSWhDz0DEcw-3ePotM_tDFZX7iDXx6E4RSA0zDQBbcZYyvvR6J7ouQr6KNQaxigzPBgHBb"/>
+<div class="p-4">
+<h3 class="text-xl font-black mt-1 text-slate-400">콜드브루</h3>
+<p class="text-sm text-slate-500 mt-1">품절</p>
+<p class="text-slate-400 font-black text-2xl mt-2">4,500원</p>
+</div>
+</div>
+</div>
+</main>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-black rounded-b-3xl z-20"></div>
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-400/30 dark:bg-slate-700/50 rounded-full z-20"></div>
+</div>
+<script>
+    // Visual feedback for senior users
+    document.querySelectorAll('main > div > div').forEach(item => {
+        item.addEventListener('click', () => {
+            const name = item.querySelector('h3').innerText;
+            if (!item.classList.contains('opacity-60')) {
+                // Focus on browsing: simply show a confirmation or highlight
+                console.log(`Browsing: ${name}`);
+            }
+        });
+    });
+    // Dark mode sync
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+    }
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+        if (event.matches) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    });
+</script>
+
+</body></html>

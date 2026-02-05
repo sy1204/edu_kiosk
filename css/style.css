@@ -1,0 +1,235 @@
+:root {
+    --primary: #FF7D29;
+    --primary-dark: #F4511E;
+    --beige: #FEFAF6;
+    --soft-brown: #5D4037;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100dvh;
+}
+
+/* iOS 스타일 그림자 */
+.ios-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Material Icons 설정 */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+}
+
+.material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1;
+}
+
+/* 터치 피드백 */
+.touch-card {
+    transition: all 0.2s ease;
+}
+
+.touch-card:active {
+    transform: scale(0.97);
+    background-color: #FFF7ED;
+}
+
+/* 페이지 전환 애니메이션 */
+.page-enter {
+    animation: slideIn 0.3s ease forwards;
+}
+
+.page-exit {
+    animation: slideOut 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+}
+
+/* 큰 버튼 스타일 */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 2rem;
+    font-weight: 900;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(255, 125, 41, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--soft-brown);
+    padding: 1.5rem 2rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    font-size: 1.25rem;
+    border: 2px solid #FED7AA;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:active {
+    background-color: #FFF7ED;
+}
+
+/* 카테고리 탭 */
+.category-tab {
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.category-tab.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+.category-tab:not(.active) {
+    background-color: white;
+    color: #64748B;
+}
+
+/* 메뉴 카드 */
+.menu-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.menu-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 4px 20px rgba(255, 125, 41, 0.2);
+}
+
+/* 옵션 버튼 */
+.option-btn {
+    padding: 1rem 1.5rem;
+    border-radius: 1.5rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    transition: all 0.2s ease;
+    border: 3px solid transparent;
+}
+
+.option-btn.selected {
+    background-color: #FFF7ED;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.option-btn:not(.selected) {
+    background-color: white;
+    border-color: #E2E8F0;
+    color: #64748B;
+}
+
+/* 수량 조절 */
+.qty-btn {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.qty-btn:active {
+    transform: scale(0.9);
+}
+
+/* 장바구니 아이템 */
+.cart-item {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 결제 카드 */
+.payment-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.payment-card:active {
+    border-color: var(--primary);
+    background-color: #FFF7ED;
+}
+
+/* 헤더 */
+.app-header {
+    background: white;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #FED7AA;
+}
+
+/* 푸터 (장바구니 바) */
+.cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 28rem;
+    background: white;
+    padding: 1.5rem;
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 안내 박스 */
+.info-box {
+    background: #FFF7ED;
+    border: 2px solid #FDBA74;
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+}

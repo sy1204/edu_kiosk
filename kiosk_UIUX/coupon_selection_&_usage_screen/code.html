@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>쿠폰 선택 - 카페 키오스크 연습</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f48c25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', 'Noto Sans KR', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col max-w-[480px] mx-auto bg-white dark:bg-background-dark shadow-xl overflow-x-hidden">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#181411] dark:text-white flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined text-3xl">arrow_back</span>
+</div>
+<h2 class="text-[#181411] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">쿠폰 선택</h2>
+</div>
+<div class="flex flex-col flex-1 pb-32">
+<div class="px-4 pb-3 pt-6">
+<h2 class="text-[#181411] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em]">사용하실 쿠폰을 선택해 주세요</h2>
+<p class="text-[#8a7560] dark:text-gray-400 mt-2 text-base">쿠폰을 터치하거나 바코드를 입력하세요.</p>
+</div>
+<div class="px-4 space-y-3 py-2">
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-16 px-5 bg-primary/10 dark:bg-primary/20 text-primary gap-3 border-2 border-dashed border-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl">barcode_scanner</span>
+<span class="truncate text-xl font-bold">바코드 스캔하기</span>
+</button>
+<div class="flex flex-col gap-2">
+<div class="flex gap-2">
+<div class="relative flex-1">
+<input class="w-full h-16 px-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#2d2419] text-lg focus:border-primary focus:ring-0 placeholder:text-[#8a7560]/60 dark:placeholder:text-gray-500 text-[#181411] dark:text-white" placeholder="바코드 번호를 직접 입력해 주세요" type="text"/>
+</div>
+<button class="min-w-[100px] h-16 bg-primary text-white rounded-xl text-xl font-bold shadow-md transition-transform active:scale-95">
+                            확인
+                        </button>
+</div>
+</div>
+</div>
+<div class="px-4 py-4 flex items-center gap-3">
+<div class="h-px bg-gray-100 dark:bg-gray-800 flex-1"></div>
+<span class="text-[#8a7560] dark:text-gray-500 text-sm font-medium">또는 보유 쿠폰 선택</span>
+<div class="h-px bg-gray-100 dark:bg-gray-800 flex-1"></div>
+</div>
+<div class="space-y-2">
+<div class="p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-[0_4px_12px_rgba(0,0,0,0.08)] bg-white dark:bg-[#2d2419] border border-gray-100 dark:border-gray-700 overflow-hidden">
+<div class="w-full h-40 bg-center bg-no-repeat bg-cover" data-alt="Orange background with 1000 KRW text" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDj0qamTpzPQzATnlvxzaMu3db0peFHcM_rtNgaOluZxLD9YmA9_NnBHtkE8jFF8SzOb4HqpN9FDezSnbMoK_XX5QrpFNPQM1yvsIlz4L11DK81luEEOSanU8aZUMcdCMnnFK5Z33s2DcE1cH7qQgpgTcKFsGSU1_AUOJOF4BDjHPt5A5Z6vqVDkg3VMQmq1j0r_OnoXB9B84ASfeJ75tF5akOPNA92k5aIH8FFzgWwN3ucajRWrPn704KaN4RPY6lRcWZsA5OrMC6t");'>
+</div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-5 px-5">
+<p class="text-[#181411] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">1,000원 할인 쿠폰</p>
+<div class="flex flex-col gap-4 mt-1">
+<p class="text-[#8a7560] dark:text-gray-300 text-base font-normal leading-normal">결제 금액에서 1,000원을 즉시 할인해 드립니다.</p>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-4 bg-primary text-white text-lg font-bold leading-normal transition-transform active:scale-95 shadow-md">
+<span class="truncate">사용하기</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-[0_4px_12px_rgba(0,0,0,0.08)] bg-white dark:bg-[#2d2419] border border-gray-100 dark:border-gray-700 overflow-hidden">
+<div class="w-full h-40 bg-center bg-no-repeat bg-cover" data-alt="Close up of a steaming americano coffee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBj3WUYemcaawoKA90Qw_zCZdCC7xrLsHcq21dDQ3va4vvx9whPrkwy2id_zRcNB6PxmPsVrqxt8NvWqnfET3dfsBE4kvLiFeTZqFEuVUeTnWNhmGoBn1FRQ2rHiz-dTfX6T3vDjGhzp226s0uaZMG-EwYjcR7wz5wI3N2x0wpI7hscDtWhTNubWWz4JUeQfXYCp846lgVhWQ6-vaolg8ZV0W_YZtrqgdcHxSUhwwaG0qKoaWK78gq83ewTDl0HZUCJUgnHD4SLNiwk");'>
+</div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-5 px-5">
+<p class="text-[#181411] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">아메리카노 1잔 무료</p>
+<div class="flex flex-col gap-4 mt-1">
+<p class="text-[#8a7560] dark:text-gray-300 text-base font-normal leading-normal">아메리카노 정가 1잔을 무료로 드립니다. (HOT/ICE)</p>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-4 bg-primary text-white text-lg font-bold leading-normal transition-transform active:scale-95 shadow-md">
+<span class="truncate">사용하기</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 @container opacity-60">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-[0_2px_8px_rgba(0,0,0,0.05)] bg-white dark:bg-[#2d2419] border border-gray-100 dark:border-gray-700 overflow-hidden">
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-5 px-5">
+<div class="flex justify-between items-start">
+<p class="text-[#181411] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">신규 회원 500원 할인</p>
+<span class="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs px-2 py-1 rounded">사용 완료</span>
+</div>
+<p class="text-[#8a7560] dark:text-gray-400 text-base font-normal leading-normal mt-1">첫 방문 고객님께 드리는 환영 선물입니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] p-4 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-gray-100 dark:border-gray-800 z-20">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-gray-100 dark:bg-gray-800 text-[#181411] dark:text-white text-lg font-bold leading-normal shadow-sm">
+<span class="truncate">취소하고 돌아가기</span>
+</button>
+</div>
+</div>
+
+</body></html>

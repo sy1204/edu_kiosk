@@ -1,0 +1,93 @@
+<div class="h-screen flex flex-col bg-beige animate-fade-in relative">
+    <!-- 헤더 -->
+    <header
+        class="flex-none px-6 py-4 bg-white/90 backdrop-blur-md border-b border-orange-100 flex items-center justify-between sticky top-0 z-20">
+        <button onclick="history.back()"
+            class="w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm active:bg-orange-50">
+            <span class="material-symbols-outlined text-slate-600">arrow_back</span>
+        </button>
+        <h1 class="text-xl font-bold text-slate-800">메뉴 선택</h1>
+        <button onclick="window.location.hash='main'"
+            class="w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm active:bg-orange-50">
+            <span class="material-symbols-outlined text-slate-400">home</span>
+        </button>
+    </header>
+
+    <!-- 카테고리 탭 -->
+    <nav
+        class="flex-none px-4 py-3 overflow-x-auto no-scrollbar bg-white/50 backdrop-blur-sm sticky top-[80px] z-10 border-b border-orange-50">
+        <div class="flex gap-3 min-w-max px-2" id="category-list">
+            <!-- JS로 렌더링 -->
+        </div>
+    </nav>
+
+    <!-- 메뉴 리스트 -->
+    <div class="flex-1 overflow-y-auto px-6 py-6 pb-32" id="menu-container">
+        <!-- JS로 렌더링 -->
+    </div>
+</div>
+
+<script>
+    // 메뉴 페이지 초기화 로직
+    window.initMenuPage = function () {
+        const categories = window.menuData.categories;
+        const categoryListEl = document.getElementById('category-list');
+        const menuContainerEl = document.getElementById('menu-container');
+
+        let activeCategory = 'recommend';
+
+        // 카테고리 렌더링
+        function renderCategories() {
+            categoryListEl.innerHTML = categories.map(cat => `
+                <button 
+                    class="category-tab ${cat.id === activeCategory ? 'active' : ''} flex items-center gap-2"
+                    onclick="window.changeCategory('${cat.id}')"
+                >
+                    <span class="material-symbols-outlined text-[1.2em]">${cat.icon}</span>
+                    ${cat.name}
+                </button>
+            `).join('');
+        }
+
+        // 메뉴 아이템 렌더링
+        function renderMenuItems() {
+            const items = window.menuData.items[activeCategory];
+
+            menuContainerEl.innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    ${items.map(item => `
+                        <div class="menu-card cursor-pointer active:scale-95 transition-transform" onclick="window.openMenuDetail(${item.id}, '${activeCategory}')">
+                            <div class="aspect-square rounded-2xl overflow-hidden mb-3 bg-orange-50">
+                                <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-lg mb-1 leading-tight">${item.name}</h3>
+                            <p class="text-primary font-black text-xl">${item.price.toLocaleString()}원</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // 페이드 인 애니메이션
+            menuContainerEl.classList.remove('animate-fade-in');
+            void menuContainerEl.offsetWidth; // 리플로우 트리거
+            menuContainerEl.classList.add('animate-fade-in');
+        }
+
+        // 카테고리 변경 함수
+        window.changeCategory = function (catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderMenuItems();
+        };
+
+        // 메뉴 상세 열기 함수
+        window.openMenuDetail = function (itemId, catId) {
+            // URL에 파라미터 전달
+            window.location.hash = `menu-detail?id=${itemId}&cat=${catId}`;
+        };
+
+        // 초기 렌더링
+        renderCategories();
+        renderMenuItems();
+    };
+</script>

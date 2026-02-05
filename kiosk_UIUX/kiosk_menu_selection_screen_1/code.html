@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>키오스크 연습 - 결제 수단 선택</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EA580C",
+                        beige: {
+                            50: "#FFFBF0",
+                            100: "#FEF3C7",
+                            200: "#FDE68A",
+                        }
+                    },
+                    fontFamily: {
+                        display: ["Noto Sans KR", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #FFFBF0;
+        }
+        .payment-card {
+            @apply bg-white border-4 border-transparent active:border-primary active:bg-orange-50 transition-all duration-200 shadow-xl rounded-[2.5rem] flex flex-col items-center justify-center p-8;
+        }
+        .ios-notch {
+            @apply absolute top-0 left-1/2 -translate-x-1/2 w-40 h-7 bg-black rounded-b-3xl z-50;
+        }
+        .ios-home-indicator {
+            @apply absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-400/30 rounded-full;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-slate-900 min-h-screen overflow-hidden">
+<div class="max-w-md mx-auto min-h-screen bg-beige-50 shadow-2xl flex flex-col relative">
+<div class="ios-notch"></div>
+<div class="h-12 flex justify-between items-center px-8 pt-4">
+<span class="text-sm font-bold">9:41</span>
+<div class="flex gap-1.5">
+<span class="material-symbols-outlined text-[18px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<header class="px-6 py-6 flex items-center justify-between">
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-primary font-bold">arrow_back</span>
+</button>
+<h1 class="text-2xl font-black text-slate-800">결제하기</h1>
+<button class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-slate-400">home</span>
+</button>
+</header>
+<main class="flex-1 px-6 flex flex-col items-center">
+<div class="w-full bg-orange-100 border-2 border-orange-200 p-6 rounded-3xl mb-10 text-center">
+<h2 class="text-2xl font-black text-orange-900 mb-2">결제 수단을 선택해주세요</h2>
+<p class="text-orange-800 text-lg font-medium">원하시는 방법을 눌러주세요</p>
+</div>
+<div class="grid grid-cols-1 gap-6 w-full">
+<button class="payment-card group">
+<div class="w-32 h-32 bg-orange-100 rounded-full flex items-center justify-center mb-6 group-active:bg-orange-200">
+<span class="material-symbols-outlined text-[80px] text-primary" style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48">credit_card</span>
+</div>
+<span class="text-4xl font-black text-slate-800">신용카드</span>
+<span class="text-lg text-slate-500 mt-2 font-bold">체크카드 / 삼성페이</span>
+</button>
+<button class="payment-card group">
+<div class="w-32 h-32 bg-orange-100 rounded-full flex items-center justify-center mb-6 group-active:bg-orange-200">
+<span class="material-symbols-outlined text-[80px] text-primary" style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48">payments</span>
+</div>
+<span class="text-4xl font-black text-slate-800">현금결제</span>
+<span class="text-lg text-slate-500 mt-2 font-bold">지폐 / 동전</span>
+</button>
+</div>
+</main>
+<footer class="bg-white p-8 rounded-t-[3rem] shadow-[0_-10px_40px_rgba(0,0,0,0.05)] border-t border-beige-200">
+<div class="flex items-center justify-between mb-6">
+<div class="flex flex-col">
+<span class="text-lg text-slate-500 font-bold">총 주문 내역</span>
+<span class="text-xl font-black text-slate-800">아메리카노 외 1건</span>
+</div>
+<div class="text-right">
+<span class="text-lg text-slate-500 font-bold">최종 결제 금액</span>
+<div class="text-4xl font-black text-primary">7,700원</div>
+</div>
+</div>
+<button class="w-full py-6 bg-slate-200 text-slate-600 rounded-2xl font-black text-2xl active:bg-slate-300">
+                이전으로 돌아가기
+            </button>
+</footer>
+<div class="ios-home-indicator"></div>
+</div>
+
+</body></html>

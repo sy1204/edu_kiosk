@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>키오스크 연습</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF7D29",
+                        "primary-dark": "#F4511E",
+                        secondary: "#FFBF78",
+                        accent: "#FFEEA9",
+                        beige: "#FEFAF6",
+                        "soft-brown": "#5D4037",
+                    },
+                    fontFamily: {
+                        display: ["'Noto Sans KR'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "16px",
+                    },
+                },
+            },
+        };
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-display bg-beige text-slate-900 min-h-screen">
+    <div id="app" class="max-w-md mx-auto min-h-screen bg-beige shadow-2xl relative flex flex-col overflow-hidden">
+        <!-- 동적으로 화면 렌더링 -->
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/order.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

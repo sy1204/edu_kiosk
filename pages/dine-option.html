@@ -1,0 +1,37 @@
+<div class="h-screen flex flex-col p-6 animate-fade-in relative">
+    <header class="flex items-center mb-8">
+        <button onclick="history.back()"
+            class="w-12 h-12 flex items-center justify-center bg-white rounded-full shadow-sm active:bg-orange-50">
+            <span class="material-symbols-outlined text-slate-600">arrow_back</span>
+        </button>
+    </header>
+
+    <h2 class="text-3xl font-black text-slate-800 mb-2">식사 장소를<br>선택해주세요</h2>
+    <p class="text-lg text-slate-500 font-medium mb-10">매장에서 드시고 가시나요?</p>
+
+    <div class="flex-1 flex flex-col gap-6 mb-8">
+        <!-- 매장 -->
+        <button
+            class="dine-option-btn flex-1 bg-white border-4 border-transparent active:border-primary active:bg-orange-50 rounded-[2.5rem] p-8 shadow-xl flex flex-col items-center justify-center transition-all group"
+            data-type="dineIn">
+            <div
+                class="w-32 h-32 bg-orange-100 rounded-full flex items-center justify-center mb-6 group-active:bg-orange-200 transition-colors">
+                <span class="material-symbols-outlined text-6xl text-primary">storefront</span>
+            </div>
+            <span class="text-3xl font-black text-slate-800 mb-2">매장</span>
+            <span class="text-lg text-slate-500 font-bold">먹고 가요</span>
+        </button>
+
+        <!-- 포장 -->
+        <button
+            class="dine-option-btn flex-1 bg-white border-4 border-transparent active:border-primary active:bg-orange-50 rounded-[2.5rem] p-8 shadow-xl flex flex-col items-center justify-center transition-all group"
+            data-type="takeOut">
+            <div
+                class="w-32 h-32 bg-orange-100 rounded-full flex items-center justify-center mb-6 group-active:bg-orange-200 transition-colors">
+                <span class="material-symbols-outlined text-6xl text-primary">shopping_bag</span>
+            </div>
+            <span class="text-3xl font-black text-slate-800 mb-2">포장</span>
+            <span class="text-lg text-slate-500 font-bold">가져 가요</span>
+        </button>
+    </div>
+</div>

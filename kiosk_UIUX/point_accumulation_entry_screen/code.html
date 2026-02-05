@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f48c25",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans KR", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Lexend', 'Noto Sans KR', sans-serif;
+            min-height: max(884px, 100dvh);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex justify-center">
+<div class="relative flex h-full min-h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#181411] dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined text-3xl font-bold">arrow_back_ios</span>
+</div>
+<h2 class="text-[#181411] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">포인트 사용 및 적립</h2>
+</div>
+<div class="px-4 pt-4 flex justify-center gap-2">
+<div class="h-2 w-12 bg-primary rounded-full"></div>
+<div class="h-2 w-12 bg-primary rounded-full"></div>
+<div class="h-2 w-12 bg-primary rounded-full"></div>
+<div class="h-2 w-12 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+</div>
+<div class="px-6 py-6">
+<h1 class="text-[#181411] dark:text-white tracking-tight text-[32px] font-bold leading-tight text-center">
+                휴대폰 번호를<br/>입력해주세요
+            </h1>
+</div>
+<div class="px-6 space-y-4">
+<div class="flex items-center justify-center bg-white dark:bg-[#2d241a] border-2 border-primary rounded-2xl h-20 shadow-sm px-4">
+<span class="text-primary text-3xl font-bold tracking-widest" id="phone-display">010 - 1234 - 5678</span>
+<span class="w-1 h-8 bg-primary ml-1 animate-pulse"></span>
+</div>
+<button class="w-full h-16 bg-primary text-white rounded-2xl shadow-lg shadow-primary/30 flex items-center justify-center transition-transform active:scale-95">
+<span class="text-2xl font-bold">번호 확인</span>
+</button>
+</div>
+<div class="px-6 py-4 space-y-4">
+<div class="bg-primary/10 border border-primary/20 rounded-xl py-3 px-4 flex justify-between items-center opacity-40">
+<span class="text-[#8a7560] dark:text-gray-400 font-bold text-lg">보유 포인트</span>
+<span class="text-primary text-2xl font-bold">5,500원</span>
+</div>
+<div class="grid grid-cols-2 gap-4 opacity-40">
+<button class="flex flex-col items-center justify-center rounded-2xl h-24 bg-primary text-white shadow-lg transition-transform active:scale-95 border-2 border-primary">
+<span class="text-2xl font-bold">사용하기</span>
+<span class="text-sm opacity-90">포인트로 결제</span>
+</button>
+<button class="flex flex-col items-center justify-center rounded-2xl h-24 bg-white dark:bg-[#3d2e1f] text-primary border-2 border-primary transition-transform active:scale-95">
+<span class="text-2xl font-bold">적립하기</span>
+<span class="text-sm text-[#8a7560]">포인트만 적립</span>
+</button>
+</div>
+</div>
+<div class="flex-1 px-4">
+<div class="grid grid-cols-3 gap-3 p-2">
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">1</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">2</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">3</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">4</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">5</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">6</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">7</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">8</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">9</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-primary/20 border border-primary/30 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-lg font-bold text-primary active:text-white">초기화</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-white dark:bg-[#3d2e1f] border border-gray-200 dark:border-gray-700 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="text-3xl font-bold text-[#181411] dark:text-white">0</span>
+</button>
+<button class="flex h-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-primary/20 border border-primary/30 shadow-sm active:bg-primary active:text-white transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary active:text-white">backspace</span>
+</button>
+</div>
+</div>
+<div class="p-6 bg-white dark:bg-background-dark border-t border-gray-100 dark:border-gray-800 mt-auto">
+<button class="w-full cursor-pointer items-center justify-center rounded-xl h-16 px-5 bg-gray-100 dark:bg-[#3d2e1f] text-[#181411] dark:text-white text-2xl font-bold transition-transform active:scale-95 shadow-sm">
+                건너뛰기
+            </button>
+</div>
+<div class="h-8 bg-white dark:bg-background-dark"></div>
+</div>
+
+</body></html>

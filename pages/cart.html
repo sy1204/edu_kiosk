@@ -1,0 +1,109 @@
+<div class="h-screen flex flex-col bg-beige animate-fade-in relative">
+    <header
+        class="flex-none px-6 py-4 bg-white/90 backdrop-blur-md border-b border-orange-100 flex items-center justify-between sticky top-0 z-20">
+        <button onclick="history.back()" class="flex items-center text-slate-500 font-bold">
+            <span class="material-symbols-outlined mr-1">arrow_back_ios</span>
+            뒤로
+        </button>
+        <h1 class="text-xl font-bold text-soft-brown">장바구니 확인</h1>
+        <div class="w-12"></div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-6 py-6 pb-48" id="cart-list">
+        <!-- JS 렌더링 -->
+    </main>
+
+    <div
+        class="fixed bottom-0 left-0 right-0 p-6 bg-white border-t border-orange-100 max-w-md mx-auto rounded-t-[2rem] shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div class="flex justify-between items-center mb-6 px-2">
+            <span class="text-xl text-slate-600 font-bold">총 결제금액</span>
+            <span class="text-3xl font-black text-primary" id="final-price">0원</span>
+        </div>
+        <button onclick="window.location.hash='payment'"
+            class="w-full bg-primary text-white py-6 rounded-2xl text-2xl font-black shadow-lg shadow-orange-200 active:scale-[0.97] flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-3xl">payments</span>
+            결제하기
+        </button>
+    </div>
+</div>
+
+<script>
+    window.initCartPage = function () {
+        const container = document.getElementById('cart-list');
+        const priceEl = document.getElementById('final-price');
+
+        function render() {
+            const items = window.cart.items;
+            const total = window.cart.getTotalPrice();
+
+            priceEl.textContent = total.toLocaleString() + '원';
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-slate-400">
+                        <span class="material-symbols-outlined text-6xl mb-4">remove_shopping_cart</span>
+                        <p class="text-xl font-bold">장바구니가 비어있습니다.</p>
+                        <button onclick="history.back()" class="mt-8 px-8 py-3 bg-orange-100 text-primary font-bold rounded-xl">
+                            메뉴 담으러 가기
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="bg-orange-50 p-5 rounded-3xl mb-8 border-2 border-orange-100 flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-3xl">info</span>
+                    <p class="text-soft-brown font-bold text-lg leading-relaxed">
+                        주문하신 메뉴가 맞는지<br>확인해주세요.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    ${items.map(item => `
+                        <div class="bg-white p-5 rounded-3xl shadow-sm border border-orange-50 relative">
+                            <button onclick="window.removeItem(${item.cartId})" class="absolute top-4 right-4 text-slate-300 hover:text-red-500 p-2">
+                                <span class="material-symbols-outlined text-3xl">cancel</span>
+                            </button>
+                            
+                            <h3 class="text-2xl font-bold text-soft-brown mb-1 pr-10">${item.name}</h3>
+                            <p class="text-sm text-slate-500 mb-4 font-medium">
+                                ${item.options.temp === 'hot' ? '따뜻하게' : '차갑게'} 
+                                ${item.options.size === 'large' ? '/ 사이즈UP' : ''}
+                                ${item.options.cup === 'tumbler' ? '/ 개인컵' : ''}
+                            </p>
+
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center bg-orange-50 rounded-full p-1 border border-orange-100">
+                                    <button onclick="window.updateCartQty(${item.cartId}, -1)" class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-sm">
+                                        <span class="material-symbols-outlined text-orange-600 text-xl font-bold">remove</span>
+                                    </button>
+                                    <span class="w-12 text-center font-bold text-xl text-soft-brown">${item.quantity}</span>
+                                    <button onclick="window.updateCartQty(${item.cartId}, 1)" class="w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-sm">
+                                        <span class="material-symbols-outlined text-orange-600 text-xl font-bold">add</span>
+                                    </button>
+                                </div>
+                                <span class="text-xl font-black text-primary">${(item.price * item.quantity).toLocaleString()}원</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        window.updateCartQty = function (id, delta) {
+            window.cart.updateQuantity(id, delta);
+            render();
+            // 전역 앱 장바구니 바 업데이트는 페이지 전환 시 자동이지만, 여기선 수동으로 할 필요 없음 (페이지 내 로직이므로)
+        };
+
+        window.removeItem = function (id) {
+            if (confirm('이 메뉴를 삭제하시겠습니까?')) {
+                window.cart.remove(id);
+                render();
+            }
+        };
+
+        render();
+    };
+</script>
